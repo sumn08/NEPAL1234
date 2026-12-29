@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f35">
+  <title>NEPAL 1234 | National Emergency Coordination Prototype</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <div class="prototype-ribbon"></div>
+  <header class="masthead">
+    <div class="gov-brand">
+      <div class="emblem">
+        <img src="{{ url_for('static', filename='images/flgg.png') }}"
+         alt="National Flag of Nepal">
+      </div>
+      <div><div class="gov-kicker"></div><h1>Government of Nepal</h1><p>National Emergency Coordination Concept</p></div>
+    </div>
+    <div class="service-brand"><div class="service-number">1234</div><div><div class="service-name">NEPAL 1234</div><div class="service-sub">NATIONAL EMERGENCY RESPONSE</div></div></div>
+    <div class="header-status"><span class="status-dot"></span><div><strong>DEMO SYSTEM</strong><small>Local simulation environment</small></div></div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy"><div class="eyebrow">ONE COORDINATION CONCEPT · MULTIPLE RESPONSE TEAMS</div><h2>One point of contact.<br><em>Coordinated emergency response.</em></h2><p>A proposed national coordination model connecting emergency reports with the appropriate police, fire, medical and traffic response departments.</p><div class="hero-tags"><span>POLICE</span><span>FIRE & RESCUE</span><span>MEDICAL</span><span>TRAFFIC</span></div></div>
+    <div class="hero-panel"><div class="panel-top"><span>PLATFORM STATUS</span><span class="demo-pill">SIMULATION</span></div><div class="big-status"><span class="status-dot"></span> Prototype online</div><div class="status-grid"><div><small>Telecom link</small><b>Not connected</b></div><div><small>Live dispatch</small><b>Disabled</b></div><div><small>Location feed</small><b>Demo only</b></div><div><small>Data source</small><b>Local database</b></div></div><p class="panel-note">No real calls are received and no emergency services are contacted.</p></div>
+  </section>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="side-heading">COMMAND NAVIGATION</div>
+      <button class="nav active" data-view="overview"><span>◫</span> National overview</button>
+      <button class="nav" data-view="national"><span>＋</span> Control centre</button>
+      <div class="side-heading department-heading">DEPARTMENT PORTALS</div>
+      <button class="nav" data-view="police"><span>✦</span> Police department</button>
+      <button class="nav" data-view="fire"><span>♨</span> Fire & rescue</button>
+      <button class="nav" data-view="medical"><span>✚</span> Medical & ambulance</button>
+      <button class="nav" data-view="traffic"><span>⇄</span> Traffic police</button>
+      <button class="nav" data-view="registry"><span>▤</span> Incident registry</button>
+      <div class="sidebar-foot"><span class="mini-dot"></span> LOCAL DEMO SERVER<br><small>127.0.0.1 · No external connection</small></div>
+    </aside>
+
+    <main>
+      <section id="overview" class="view active-view">
+        <div class="page-heading"><div><div class="eyebrow dark">NATIONAL CONTROL VIEW</div><h2>Emergency coordination dashboard</h2><p>Illustrative incident activity across all response departments.</p></div><span class="data-chip">DEMO RECORDS ONLY</span></div>
+        <div class="metrics"><article class="metric"><span>Total incidents</span><strong id="totalCount">0</strong><small>All demo records</small></article><article class="metric"><span>Awaiting dispatch</span><strong id="pendingCount">0</strong><small>Not yet assigned</small></article><article class="metric"><span>Teams assigned / en route</span><strong id="assignedCount">0</strong><small>Simulated progress</small></article><article class="metric"><span>Resolved</span><strong id="resolvedCount">0</strong><small>Marked resolved</small></article></div>
+        <div class="department-grid">
+          <button class="department-card police-card" data-open="police"><span class="dept-icon">✦</span><span class="dept-label">DEPARTMENT PORTAL</span><h3>Police</h3><p>Security, public safety and police assistance reports.</p><b id="policeCount">0 incidents <span>↗</span></b></button>
+          <button class="department-card fire-card" data-open="fire"><span class="dept-icon">♨</span><span class="dept-label">DEPARTMENT PORTAL</span><h3>Fire & Rescue</h3><p>Fire reports, rescue coordination and related incidents.</p><b id="fireCount">0 incidents <span>↗</span></b></button>
+          <button class="department-card medical-card" data-open="medical"><span class="dept-icon">✚</span><span class="dept-label">DEPARTMENT PORTAL</span><h3>Medical & Ambulance</h3><p>Medical emergencies, ambulance and hospital coordination.</p><b id="medicalCount">0 incidents <span>↗</span></b></button>
+          <button class="department-card traffic-card" data-open="traffic"><span class="dept-icon">⇄</span><span class="dept-label">DEPARTMENT PORTAL</span><h3>Traffic Police</h3><p>Road accidents, traffic obstruction and road emergencies.</p><b id="trafficCount">0 incidents <span>↗</span></b></button>
+        </div>
+        <article class="card"><div class="card-heading"><div><div class="eyebrow dark">LIVE FEED · SIMULATED</div><h3>Recent incident activity</h3></div><span class="tiny-status">AUTO-REFRESH ON ACTION</span></div><div id="recentList" class="incident-list"></div></article>
+      </section>
+
+      <section id="national" class="view">
+        <div class="page-heading"><div><div class="eyebrow dark">NATIONAL DISPATCH CONCEPT</div><h2>National control centre</h2><p>Register a fictional report and route it to a matching department portal.</p></div><span class="data-chip">SIMULATED INTAKE</span></div>
+        <div class="two-col"><form id="incidentForm" class="card form-card"><div class="card-heading"><div><h3>New incident report</h3><p>Use fictional information only.</p></div><span class="form-icon">＋</span></div>
+          <label>Caller reference<input name="caller_ref" value="DEMO-CALL-004" required></label>
+          <label>Incident location<select name="location" required><option>Kathmandu</option>
+          <option>Biratnagar, Morang</option><option>Pokhara, Kaski</option><option>Bharatpur, Chitwan
+          </option><option>Dhangadhi, Kailali</option><option>Janakpur, Dhanusha</option>
+          <option>Lalitpur</option><option>Bhaktapur</option></select></label>
+          <label>Emergency category<select name="category" required><option>Police assistance</option><option>Fire emergency</option><option>Medical emergency</option><option>Road accident</option><option>Traffic obstruction</option><option>Other emergency</option></select></label>
+          <label>Incident description<textarea name="description" rows="4" placeholder="Fictional demonstration details only..." required></textarea></label>
+          <button class="primary" type="submit">Register demo incident <span>→</span></button><p id="formMessage" class="form-message" role="status"></p>
+        </form>
+        <article class="card routing-card"><div class="eyebrow dark">PROPOSED ROUTING LOGIC</div><h3>Report-to-department pathway</h3><div class="route-step"><span>01</span><div><b>National intake</b><small>Report entered into the central demo registry.</small></div></div><div class="route-step"><span>02</span><div><b>Category classification</b><small>Incident type identifies the relevant department.</small></div></div><div class="route-step"><span>03</span><div><b>Department portal</b><small>Matching portal displays the demo incident.</small></div></div><div class="route-step"><span>04</span><div><b>Status update</b><small>Demo staff can update the incident workflow.</small></div></div><div class="route-warning">This is a software demonstration. It does not dispatch a real team.</div></article></div>
+      </section>
+
+      <section id="police" class="view department-view" data-department="police"><div class="department-banner police-banner"><span class="dept-icon">✦</span><div><div class="eyebrow">LOCAL RESPONSE PORTAL · DEMO</div><h2>Police Department Portal</h2><p>Police assistance · Public safety · Security incidents</p></div><span class="portal-state">SIMULATED PORTAL</span></div><div class="portal-tools"><label>Filter by location<select class="location-filter"><option value="all">All locations</option></select></label><span class="portal-count" id="policePortalCount">0 records</span></div><div class="incident-list portal-list"></div></section>
+      <section id="fire" class="view department-view" data-department="fire"><div class="department-banner fire-banner"><span class="dept-icon">♨</span><div><div class="eyebrow">LOCAL RESPONSE PORTAL · DEMO</div><h2>Fire & Rescue Department Portal</h2><p>Fire incidents · Rescue requests · Fire safety response</p></div><span class="portal-state">SIMULATED PORTAL</span></div><div class="portal-tools"><label>Filter by location<select class="location-filter"><option value="all">All locations</option></select></label><span class="portal-count" id="firePortalCount">0 records</span></div><div class="incident-list portal-list"></div></section>
+      <section id="medical" class="view department-view" data-department="medical"><div class="department-banner medical-banner"><span class="dept-icon">✚</span><div><div class="eyebrow">LOCAL RESPONSE PORTAL · DEMO</div><h2>Medical & Ambulance Portal</h2><p>Medical emergencies · Ambulance coordination · Hospital referral</p></div><span class="portal-state">SIMULATED PORTAL</span></div><div class="portal-tools"><label>Filter by location<select class="location-filter"><option value="all">All locations</option></select></label><span class="portal-count" id="medicalPortalCount">0 records</span></div><div class="incident-list portal-list"></div></section>
+      <section id="traffic" class="view department-view" data-department="traffic"><div class="department-banner traffic-banner"><span class="dept-icon">⇄</span><div><div class="eyebrow">LOCAL RESPONSE PORTAL · DEMO</div><h2>Traffic Police Portal</h2><p>Road accidents · Traffic obstruction · Road safety incidents</p></div><span class="portal-state">SIMULATED PORTAL</span></div><div class="portal-tools"><label>Filter by location<select class="location-filter"><option value="all">All locations</option></select></label><span class="portal-count" id="trafficPortalCount">0 records</span></div><div class="incident-list portal-list"></div></section>
+
+      <section id="registry" class="view"><div class="page-heading"><div><div class="eyebrow dark">CENTRAL RECORDS</div><h2>Incident registry</h2><p>All fictional records saved in the local SQLite database.</p></div><span class="data-chip">LOCAL DATABASE</span></div><article class="card table-wrap"><table><thead><tr><th>Incident ID</th><th>Caller ref.</th><th>Location</th><th>Category</th><th>Department</th><th>Status</th></tr></thead><tbody id="registryBody"></tbody></table></article></section>
+      <footer><div class="footer-brand">NEPAL 1234 <span>·</span> NATIONAL EMERGENCY COORDINATION CONCEPT</div><p><strong>Prototype notice:</strong> This website is a non-operational demonstration and is not connected to Government of Nepal, telecom operators, police, fire services, hospitals, ambulances, GPS or emergency call centres. Do not use it to request real emergency assistance.</p><p><strong>Responsible use:</strong> Do not submit prank, false or misleading reports, or personal/sensitive information. Misuse of real emergency channels may have legal consequences under applicable law; any specific penalty must be confirmed from current Nepalese legislation.</p><small>© 2026 NEPAL 1234 · Concept interface for discussion and evaluation · No official endorsement implied.</small></footer>
+    </main>
+  </div>
+</body>
+</html>
